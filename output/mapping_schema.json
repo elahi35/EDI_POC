@@ -1,0 +1,61 @@
+{
+  "mapping_rules": [
+    {
+      "source_segment": "ST",
+      "target_element": "TransactionHeader",
+      "transformation": "direct"
+    },
+    {
+      "source_segment": "BEG",
+      "target_element": "BeginningSegment",
+      "transformation": "direct"
+    },
+    {
+      "source_segment": "DTM",
+      "target_element": "DateTime",
+      "transformation": "date_format"
+    },
+    {
+      "source_segment": "N1",
+      "target_element": "PartyIdentification",
+      "transformation": "direct"
+    },
+    {
+      "source_segment": "PO1",
+      "target_element": "BaselineItemData",
+      "transformation": "direct"
+    }
+  ],
+  "transformation_rules": [
+    {
+      "type": "date_format",
+      "from": "YYMMDD",
+      "to": "YYYY-MM-DD"
+    },
+    {
+      "type": "currency",
+      "decimal_places": 2
+    }
+  ],
+  "validation_rules": [
+    {
+      "field": "transaction_type",
+      "required": true
+    },
+    {
+      "field": "control_number",
+      "required": true,
+      "type": "numeric"
+    }
+  ],
+  "business_rules": [
+    {
+      "rule": "validate_party_codes",
+      "description": "Ensure valid trading partner codes"
+    },
+    {
+      "rule": "check_item_quantities",
+      "description": "Validate item quantities are positive"
+    }
+  ]
+}
